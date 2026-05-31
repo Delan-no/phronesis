@@ -1,13 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Car } from "lucide-react";
 import type { ReactNode } from "react";
+import { SimpleThemeToggle } from "@/components/site/SimpleThemeToggle";
 
 export type NavItem = { to: string; label: string; icon: ReactNode; badge?: string | number };
 
 export function AppSidebar({ title, items }: { title: string; items: NavItem[] }) {
   const { location } = useRouterState();
   return (
-    <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border min-h-screen sticky top-0">
+    <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border overflow-y-auto">
       <div className="px-5 py-5 border-b border-sidebar-border">
         <Link to="/" className="flex items-center gap-2">
           <div className="h-9 w-9 rounded-lg bg-accent grid place-items-center text-accent-foreground">
@@ -41,10 +42,13 @@ export function AppSidebar({ title, items }: { title: string; items: NavItem[] }
             </Link>
           );
         })}
-      </nav>
-      <div className="p-3 border-t border-sidebar-border text-xs text-white/50">
-        v1.0 · MVP Sprint 1
-      </div>
+       </nav>
+       <div className="p-3 text-center">
+         <SimpleThemeToggle className="mx-auto mb-2" />
+       </div>
+       <div className="p-3 border-t border-sidebar-border text-xs text-white/50">
+         v1.0 · MVP Sprint 1
+       </div>
     </aside>
   );
 }

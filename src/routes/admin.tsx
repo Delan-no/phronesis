@@ -22,8 +22,8 @@ function AdminLayout() {
   return (
     <div className="flex min-h-screen bg-secondary">
       <AppSidebar title="Back-Office" items={items} />
-      <div className="flex-1 flex flex-col min-w-0">
-        <Topbar user="Sophie DUPONT" role="Gestionnaire crédit" />
+      <div className="flex-1 flex flex-col min-w-0 lg:ml-64">
+        <Topbar user="Délanno KOTCHO" role="Gestionnaire crédit" />
         <main className="flex-1 p-6">
           <Outlet />
         </main>
