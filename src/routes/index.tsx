@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { PublicHeader } from "@/components/site/PublicHeader";
@@ -36,9 +37,9 @@ function Landing() {
         <div className="absolute inset-0 bg-grid opacity-[0.07]" />
         <PublicHeader transparent />
         {/* Hero Section - Stacked on smaller screens, two columns on larger */}
-        <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-16 xl:pt-32 xl:pb-24">
+        <div className="relative mx-auto max-w-7xl px-6 pt-8 pb-8 xl:pt-32 xl:pb-24">
           {/* Responsive grid: stacked below xl, two columns on xl and up */}
-          <div className="grid xl:grid-cols-2 xl:gap-12 xl:items-center">
+          <div className="grid lg:grid-cols-2 lg:gap-12 lg:items-center">
             {/* Text Content */}
             <div className="text-center xl:text-left space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs">
@@ -71,7 +72,7 @@ function Landing() {
             </div>
 
             {/* Simulator Card */}
-            <div className="mt-12 xl:mt-0">
+            <div className="mt-8 xl:mt-0">
               <Card className="bg-white/90 backdrop-blur border border-white/20 shadow-xl text-foreground">
                 <CardContent className="p-7">
                   <div className="text-xs uppercase tracking-widest text-accent font-semibold mb-3">Simulateur</div>
@@ -91,12 +92,12 @@ function Landing() {
                       />
                       <Slider
                         className="mt-3"
-                        min={1000000} max={30000000} step={100000}
+                        min={1000000} max={100000000} step={100000}
                         value={[prix]}
                         onValueChange={(v) => setPrix(v[0])}
                       />
                       <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
-                        <span>1 M FCFA</span><span>30 M FCFA</span>
+                        <span>1 M FCFA</span><span>100 M FCFA</span>
                       </div>
                     </div>
 
@@ -124,22 +125,24 @@ function Landing() {
                     </div>
 
                     <div className="rounded-xl bg-gradient-to-br from-primary to-[oklch(0.18_0.06_258)] text-white p-5">
-                      <div className="text-xs uppercase tracking-widest text-white/60 mb-2">Mensualité estimée</div>
-                      <div className="text-2xl font-bold mb-3">{formatXOF(mensualite)}</div>
+                      <div className="flex xl:block items-center justify-between underline underline-offset-4 xl:no-underline">
+                        <div className="text-xs uppercase tracking-widest text-white/60 mb-2">Mensualité estimée :</div>
+                        <div className="text-xs font-bold mb-3">{formatXOF(mensualite)}</div>
+                      </div>
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                          <div className="text-white/60 mb-1">Coût total</div>
+                          <div className="text-white mb-1">Coût total</div>
                           <div className="font-semibold text-white">{formatXOF(cout)}</div>
                         </div>
                         <div>
-                          <div className="text-white/60 mb-1">TEG</div>
+                          <div className="text-white mb-1">TEG</div>
                           <div className="font-semibold text-white">{TEG} % / an</div>
                         </div>
                       </div>
                     </div>
-                    <p className="mt-3 text-xs text-muted-foreground text-center">
+                    {/* <p className="mt-3 text-xs text-muted-foreground text-center">
                       Simulation à titre indicatif — non contractuelle.
-                    </p>
+                    </p> */}
                   </div>
                 </CardContent>
               </Card>

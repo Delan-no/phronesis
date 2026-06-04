@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { AppSidebar, NavItem } from "@/components/site/AppSidebar";
 import { Topbar } from "@/components/site/Topbar";
